@@ -23,6 +23,13 @@ h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;text-wrap:bal
 .flake{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:2px;border-radius:100%;background:#eefaff;opacity:var(--opacity);animation:storm var(--speed) linear var(--delay) infinite;filter:blur(.4px)}@keyframes storm{from{transform:translate(-28vw,-30vh) rotate(22deg)}to{transform:translate(78vw,35vh) rotate(22deg)}}
 @media(max-height:520px){main section{align-items:start;padding-block:62px 76px}h2{font-size:clamp(1.9rem,8vh,3rem)}}
 @media(prefers-reduced-motion:reduce){main section,main section.active{transition:none}main section.active article,.animal,.animal svg,.flake{animation:none}.animal{left:var(--fallback)}}
+
+.cover .presenter{display:inline-block;margin-top:1.55rem;padding:.55rem 1.15rem;border-block:1px solid #f7d8a48c;font-size:clamp(.95rem,2vw,1.35rem);letter-spacing:.1em;color:#ffe9c6;background:#071c2966}
+.tag{letter-spacing:.17em}.active article>p:first-of-type{line-height:1.55}.sub [aria-current=true]{font-weight:700}
+main section.official article{max-width:min(100%,1060px)}.official h2{font-size:clamp(2rem,6.3vw,5.1rem)}.official .symbols{gap:clamp(.55rem,2vw,1.6rem);margin-block:clamp(.55rem,2vh,1.4rem)}.official .symbols a{padding:.65rem 1rem;font-size:clamp(.82rem,1.65vw,1.2rem)}.official .symbols img{height:clamp(78px,26vh,285px);max-width:44vw;object-fit:contain}
+.animal{width:clamp(74px,13vw,205px)}
+@media(max-width:620px){.official .symbols img{height:clamp(74px,19vh,145px);max-width:37vw}.official .symbols a{padding:.45rem}}
+@media(max-height:520px){.official .symbols img{height:18vh}}
 </style>
 <header><b>НА КРАЮ<br>РОССИИ</b><div><button id="full" aria-label="Полноэкранный режим">⛶</button> <button id="menu" aria-expanded="false" aria-controls="chapters">Меню ☰</button></div></header>
 <main></main><nav class="rail" aria-label="Разделы"></nav><nav id="chapters" class="menuPanel" aria-label="Меню разделов" hidden></nav><footer><span id="counter"></span><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></footer><progress max="9" value="1" aria-label="Прогресс"></progress>
@@ -35,7 +42,8 @@ const slides=[
 ['Города и культура','Жизнь на острове','Южно-Сахалинск вырос из села Владимировка. В бывшем музее губернаторства Карафуто сегодня работает областной краеведческий музей.','museum','Yuzhno-Sakhalinsk Museum July 2012.jpg',grid(['Коренные народы','Рыболовство и обработка рыбьей кожи — часть традиционной культуры нивхов.'],['Кухня','Рыба и морепродукты соседствуют с блюдами сахалинских корейцев, например с кимчи.'])],
 ['Символы региона','Что узнают с первого взгляда','Герб и флаг представляют всю Сахалинскую область, в которую входят Сахалин и Курильские острова.','lighthouse','Маяк Анива.jpg',grid(['Официальные','На гербе золотой казачий коч и два вулкана. На голубом флаге белые силуэты островов. <a href="https://www.sakhalin-gov.ru/doc/16213">Закон о гербе</a>'],['Неформальные','Маяк Анива на скале у юго-восточного берега и тихоокеанский лосось, связанный с промыслом и местной кухней.'])],
 ['Экономика','Шельф и промысел','Нефть и газ добывают на шельфе. «Сахалин-1» разрабатывает месторождения Чайво, Одопту и Аркутун-Даги. В рамках «Сахалина-2» газ сжижают на заводе в Пригородном.','gas','LUN-A.jpg','<p>Рыболовство и переработка морепродуктов обеспечивают работу в прибрежных посёлках. Порты и паромы связывают остров с материком.</p>'],
-['Проблемы региона','Цена островного положения','Штормы и метели нарушают авиасообщение и работу паромов. Когда рейсы отменяют, задерживается доставка грузов, особенно в отдалённые населённые пункты.','snow','Горный воздух Южно-Сахалинске.JPG',grid(['Доступность услуг','Жителям небольших посёлков приходится ездить в районные центры за медицинской помощью и другими услугами.'],['Нагрузка на природу','При работе на шельфе важно предотвращать разливы, а промысел требует контроля, чтобы сохранять рыбные запасы.'])],
+['Проблемы региона','Цена островного положения','Штормы и метели нарушают авиасообщение и работу паромов. Когда рейсы отменяют, задерживается доставка грузов, особенно в отдалённые населённые пункты.','snow','Горный воздух Южно-Сахалинске.JPG',grid(['Доступность услуг','Жителям небольших посёлков приходится ездить в районные центры за медицинской помощью и другими услугами.'],['Нехватка кадров','Небольшим городам и посёлкам сложнее привлекать и удерживать врачей и учителей. Когда вакансии долго остаются открытыми, жители ждут приёма или ездят за помощью в районный центр.','city','Yuzhno-Sakhalinsk overview.jpg'],
+    ['Нагрузка на природу','При работе на шельфе важно предотвращать разливы, а промысел требует контроля, чтобы сохранять рыбные запасы.'])],
 ['Финал','Сахалин — это больше, чем остров.','Это место, где заканчивается привычный мир и начинается настоящее приключение.','cover','Мыс Великан сверху.jpg','<span class="tag">Спасибо за внимание</span>']
 ];
 const nested = {
@@ -62,6 +70,7 @@ const nested = {
   ],
   7: [
     ['Транспорт и доступ к услугам',slides[7][2]+' За медицинской помощью и другими услугами жителям небольших посёлков приходится ездить в районные центры.','snow','Горный воздух Южно-Сахалинске.JPG'],
+    ['Нехватка кадров','Небольшим городам и посёлкам сложнее привлекать и удерживать врачей и учителей. Когда вакансии долго остаются открытыми, жители ждут приёма или ездят за помощью в районный центр.','city','Yuzhno-Sakhalinsk overview.jpg'],
     ['Нагрузка на природу','При работе на шельфе важно предотвращать разливы, а промысел требует контроля, чтобы сохранять рыбные запасы.','fish','Рыба идёт на нерест.jpg']
   ]
 };
@@ -105,7 +114,7 @@ slides.forEach(([label,title,body,photo,file,extra],chapter)=>{
     section.style.setProperty('--photo','url("'+photo+'.webp")');
     const heading=chapter===0?'h1':'h2';
     const intro=chapter===0?'<div class="tag">────　47° с. ш.　143° в. д.　────</div>':'<div class="tag">'+label+'</div>';
-    if(chapter===0)extra='<a class="scroll tag" href="#chapter-2">↓　 НАЧАТЬ ПУТЕШЕСТВИЕ</a>';
+    if(chapter===0)extra='<div class="presenter">Штрикунова Сара</div><a class="scroll tag" href="#chapter-2">↓　 НАЧАТЬ ПУТЕШЕСТВИЕ</a>';
     section.innerHTML='<article>'+intro+'<'+heading+'>'+title+'</'+heading+'><p>'+body+'</p>'+extra+'</article><a class="credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_'))+'">Источник фотографии ↗</a>';
     if(rows.length>1){
       const tabs=document.createElement('nav');
@@ -122,6 +131,7 @@ slides.forEach(([label,title,body,photo,file,extra],chapter)=>{
     }
     if(chapter===0) section.querySelector('.scroll').onclick=event=>{event.preventDefault();go(1);};
     if(chapter===5&&position===0){
+      section.classList.add('official');
       const symbols=document.createElement('div');
       symbols.className='symbols';
       symbols.innerHTML='<a href="https://commons.wikimedia.org/wiki/File:Sakhalin_Oblast_Coat_of_Arms.svg"><img src="arms.svg" alt=""><span>Герб области</span></a><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Sakhalin_Oblast.svg"><img src="flag.svg" alt=""><span>Флаг области</span></a>';
@@ -159,7 +169,7 @@ function addEffects(section,photo){
   effects.setAttribute('aria-hidden','true');
   if(photo==='seal'){
     const seal='<svg viewBox="0 0 170 88"><path fill="#413129" d="M12 71Q7 67 21 61Q41 35 89 44Q101 29 107 17Q119 1 133 11L143 17Q164 17 161 27Q155 35 139 33Q132 36 129 51Q124 68 104 70L116 81Q116 85 105 85Q84 81 73 70Q49 75 29 70Q14 79 4 77Z"/><path fill="#997d67" d="M18 64Q49 36 90 45Q103 27 109 18Q118 8 130 12Q112 22 114 45Q111 63 89 64Q49 59 18 64"/><circle cx="133" cy="21" r="2.4" fill="#14100e"/><path d="M149 27l16 2m-17 1 13 5" stroke="#dac0a2" stroke-width="1"/></svg>';
-    effects.innerHTML=[['74%',8,-1],['84%',10,-5],['79%',13,-7]].map(([y,speed,delay],i)=>'<div class="animal '+(i===1?'reverse':'')+'" style="--y:'+y+';--speed:'+speed+'s;--delay:'+delay+'s;--fallback:'+(28+i*20)+'%">'+seal+'</div>').join('');
+    effects.innerHTML=[['68%',13,-2],['79%',16,-8],['84%',14,-11],['74%',12,-5],['88%',18,-7]].map(([y,speed,delay],i)=>'<div class="animal '+(i%2===1?'reverse':'')+'" style="--y:'+y+';--speed:'+speed+'s;--delay:'+delay+'s;--fallback:'+(5+i*18)+'%">'+seal+'</div>').join('');
   }else{
     effects.innerHTML=Array.from({length:76},(_,i)=>'<i class="flake" style="--x:'+(i*29%134-22)+'%;--y:'+(i*41%118-15)+'%;--size:'+(4+i%17)+'px;--opacity:'+(0.22+(i%7)*0.1)+';--speed:'+(2+i%8/3)+'s;--delay:-'+(i%19/4)+'s"></i>').join('');
   }
