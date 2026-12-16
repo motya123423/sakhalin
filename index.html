@@ -2,9 +2,18 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сахалин — остров на краю России</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102a3a;color:#f5f7f8;font:17px/1.5 system-ui,sans-serif}html{scroll-snap-type:y mandatory;scroll-behavior:smooth}section{scroll-snap-align:start;min-height:100svh;display:grid;align-items:center;position:relative;isolation:isolate;padding:100px 9vw}section::before,section::after{content:'';position:absolute;inset:0;z-index:-1}section::before{background:var(--photo) center 42%/cover;background-color:#244355}section::after{background:linear-gradient(90deg,#061522fa,#071c29af 48%,#071c293a),linear-gradient(0deg,#071622c9,transparent 30%)}section>article{max-width:680px}h1,h2{font-weight:550;line-height:1;letter-spacing:-.055em;font-size:clamp(2.5rem,6.8vw,6.5rem);margin:.26em 0}h1{font-size:clamp(2rem,13vw,12rem);letter-spacing:.065em}p{max-width:55ch;margin:.8em 0}small,.tag{font-size:.75rem;letter-spacing:.18em;color:#b8e3f1;text-transform:uppercase}.cover,.end{text-align:center;place-items:center}.cover article,.end article{max-width:none}.cover p,.end p{margin:1em auto}.cover::after,.end::after{background:#071d2b63}.cover h1{text-shadow:0 6px 40px #091c2a}.cover a{display:inline-block;margin-top:3rem}.credit{position:absolute;bottom:72px;left:9vw;font-size:.73rem;color:#dce4e9}a{color:inherit;text-underline-offset:.25em}header,footer{position:fixed;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 5vw;background:#091c28ed;width:100%}header{top:0;justify-content:space-between}footer{bottom:0;justify-content:flex-end}button,select{background:#102a3a;color:white;border:1px solid #728795;border-radius:4px;padding:.45rem .7rem;font:inherit;cursor:pointer}select{max-width:46vw}button:disabled{opacity:.4}progress{position:fixed;bottom:0;z-index:5;width:100%;height:3px;accent-color:#b8e3f1}.grid{display:grid;gap:10px 24px;grid-template-columns:repeat(2,1fr);margin-top:24px}.grid p{margin:0;border-top:1px solid #81a5b7;padding-top:.45em;font-size:.93rem}.grid b{display:block;color:#b8e3f1}.active article{animation:appear .65s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}}@media(max-width:600px){section{padding-inline:6vw}body{font-size:15px}.grid{gap:10px 12px}.credit{left:6vw}header{gap:6px}header b{font-size:11px}button,select{font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.active article{animation:none}}
+
+header{top:3.7vh;background:none;padding:0 4vw}header b{letter-spacing:.22em;font-size:.74rem;line-height:1.4}header button{background:#091c2866;border:1px solid #fff4}
+footer{bottom:4vh;background:none;padding:0 4vw}footer button{border-radius:50%;width:46px;height:46px;background:#091c2855;border-color:#fff8}#counter{font-size:.77rem;letter-spacing:.13em;margin-right:8px}
+section::before{transition:transform 2s ease;transform:scale(1.03)}section{overflow:hidden}section.active::before{transform:scale(1)}section.active:has(.sub button:hover)::before{transform:scale(1.05)}
+.cover h1{font-size:clamp(2rem,11.5vw,11rem);line-height:1;letter-spacing:.09em}.cover p{font-size:clamp(1.2rem,3vw,2.4rem);margin:.7em auto}.cover::before{background-position:center 38%}.cover::after,.end::after{background:linear-gradient(#071c32a6,#071d2b22 30%,#06192955 55%,#03141edd)}
+.cover .tag{letter-spacing:.27em}.cover .scroll{position:absolute;bottom:5vh;left:4vw;text-decoration:none}.credit{bottom:5.5vh;left:4vw}.cover .credit{left:50%;transform:translateX(-50%)}.sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}.sub button{border:0;border-top:1px solid #fff7;border-radius:0;background:transparent;padding:.65rem .5rem;line-height:1.2;font-size:.79rem;text-align:left}.sub [aria-current=true]{border-color:#b8e3f1;color:#b8e3f1}
+.rail{position:fixed;right:4vw;top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:7px}.rail button{width:24px;height:24px;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;padding:0;background:transparent}.rail button::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}.rail [aria-current=true]{border-color:white}
+.menuPanel{position:fixed;inset:0;z-index:3;background:#091e2df5;display:grid;align-content:center;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vh 5vw;padding:12vh 11vw;overflow:auto}.menuPanel[hidden]{display:none}.menuPanel button{background:none;border:0;border-radius:0;border-bottom:1px solid #fff4;text-align:left;font-size:clamp(1rem,3vw,2rem);padding:.5em 0}.menuPanel button[aria-current=true]{color:#b8e3f1}
+@media(max-width:620px){.rail,.cover .credit{display:none}.sub button{font-size:.72rem}.menuPanel{grid-template-columns:1fr}.credit{bottom:5.5vh;max-width:48%}}@media(prefers-reduced-motion:reduce){section::before{transition:none}}
 </style>
-<header><b>SAKHALIN</b><div><select aria-label="Перейти к разделу"></select> <button id="full" aria-label="Полноэкранный режим">⛶</button></div></header>
-<main></main><footer><span id="counter"></span><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></footer><progress max="9" value="1" aria-label="Прогресс"></progress>
+<header><b>THE EDGE<br>OF RUSSIA</b><div><button id="full" aria-label="Полноэкранный режим">⛶</button> <button id="menu" aria-expanded="false" aria-controls="chapters">Меню ☰</button></div></header>
+<main></main><nav class="rail" aria-label="Разделы"></nav><nav id="chapters" class="menuPanel" aria-label="Меню разделов" hidden></nav><footer><span id="counter"></span><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></footer><progress max="9" value="1" aria-label="Прогресс"></progress>
 <script>
 const slides=[
 ['Обложка','SAKHALIN','Остров на краю России.','cover','Мыс Великан сверху.jpg','<a class="tag" href="#chapter-2">Листайте вниз ↓</a>'],
@@ -17,24 +26,121 @@ const slides=[
 ['Проблемы региона','Цена островного положения','Штормы и метели нарушают авиасообщение и работу паромов. Когда рейсы отменяют, задерживается доставка грузов, особенно в отдалённые населённые пункты.','snow','Горный воздух Южно-Сахалинске.JPG',grid(['Доступность услуг','Жителям небольших посёлков приходится ездить в районные центры за медицинской помощью и другими услугами.'],['Нагрузка на природу','При работе на шельфе важно предотвращать разливы, а промысел требует контроля, чтобы сохранять рыбные запасы.'])],
 ['Финал','Сахалин — это больше, чем остров.','Это место, где заканчивается привычный мир и начинается настоящее приключение.','cover','Мыс Великан сверху.jpg','<span class="tag">Thank you for watching</span>']
 ];
+const nested = {
+  2: [
+    ['Первые жители','Нивхи, айны и уйльта жили на острове задолго до установления государственных границ.','history','Nivkh People.JPG'],
+    ['1875 · Российский Сахалин','По договору с Японией весь остров отошёл России, а Курильские острова — Японии.','coast','Мыс Великан.jpg'],
+    ['1905–1946 · Южный Сахалин','После Русско-японской войны юг острова отошёл Японии. В 1945 году он перешёл под контроль СССР. В 1946 году Тоёхара получила имя Южно-Сахалинск.','city','Yuzhno-Sakhalinsk overview.jpg']
+  ],
+  3: [
+    ['Мыс Великан','Волны вытачивают арки и отделяют от берега скалы-останцы. Здесь лес подходит почти к самой воде.','coast','Мыс Великан.jpg'],
+    ['Сивучи','Отдыхают на скалах у Монерона. На снимке — лежбище сивучей.','seal','107 0798 Sivuchi wiki.jpg']
+  ],
+  4: [
+    ['Южно-Сахалинск','Город вырос из села Владимировка. В здании бывшего музея губернаторства Карафуто сегодня работает областной краеведческий музей.','city','Yuzhno-Sakhalinsk overview.jpg'],
+    ['Традиции и кухня','Рыболовство и обработка рыбьей кожи — часть традиционной культуры нивхов. В местной кухне рыба и морепродукты соседствуют с блюдами сахалинских корейцев, например с кимчи.','museum','Yuzhno-Sakhalinsk Museum July 2012.jpg']
+  ],
+  5: [
+    ['Герб и флаг','На гербе золотой казачий коч и два вулкана. На голубом флаге белые силуэты островов. Эти символы представляют всю Сахалинскую область, включая Курилы.','city','Yuzhno-Sakhalinsk overview.jpg','<p><a href="https://www.sakhalin-gov.ru/doc/16213">Закон о гербе</a></p>'],
+    ['Маяк Анива','Башня у юго-восточного берега стала одним из самых узнаваемых образов Сахалина. Другой неформальный символ — тихоокеанский лосось, связанный с промыслом и местной кухней.','lighthouse','Маяк Анива.jpg']
+  ],
+  6: [
+    ['Сахалин-1 и Сахалин-2',slides[6][2],'gas','LUN-A.jpg'],
+    ['Рыболовство','Рыболовство и переработка морепродуктов обеспечивают работу в прибрежных посёлках. Порты и паромы связывают остров с материком.','fish','Рыба идёт на нерест.jpg']
+  ],
+  7: [
+    ['Транспорт и доступ к услугам',slides[7][2]+' За медицинской помощью и другими услугами жителям небольших посёлков приходится ездить в районные центры.','snow','Горный воздух Южно-Сахалинске.JPG'],
+    ['Нагрузка на природу','При работе на шельфе важно предотвращать разливы, а промысел требует контроля, чтобы сохранять рыбные запасы.','fish','Рыба идёт на нерест.jpg']
+  ]
+};
 function grid(...items){return '<div class="grid">'+items.map(([a,b])=>'<p><b>'+a+'</b>'+b+'</p>').join('')+'</div>'}
-const main=document.querySelector('main'), select=document.querySelector('select');
-slides.forEach(([label,title,body,photo,file,extra],i)=>{
- const s=document.createElement('section');
- s.id='chapter-'+(i+1);
- s.className=i===0?'cover':i===slides.length-1?'end':'';
- s.style.setProperty('--photo','url("'+photo+'.webp")');
- const heading=i===0?'h1':'h2';
- s.innerHTML='<article>'+(i&&i<slides.length-1?'<div class="tag">'+label+'</div>':'')+'<'+heading+'>'+title+'</'+heading+'><p>'+body+'</p>'+extra+'</article><a class="credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_'))+'">Фото · Wikimedia Commons ↗</a>';
- main.append(s);select.add(new Option(label,i));
-});
-const sections=[...main.children], previous=document.querySelector('#prev'), next=document.querySelector('#next');
+const main=document.querySelector('main');
+const rail=document.querySelector('.rail');
+const menu=document.querySelector('#chapters');
+const menuButton=document.querySelector('#menu');
+const frames=[];
+const first=[];
+const chapterButtons=[];
+const previous=document.querySelector('#prev');
+const next=document.querySelector('#next');
 let current=0;
-function go(i){sections[Math.max(0,Math.min(i,sections.length-1))].scrollIntoView()}
-function show(i){current=i;select.value=i;document.querySelector('#counter').textContent=(i+1)+' / '+sections.length;document.querySelector('progress').value=i+1;previous.disabled=i===0;next.disabled=i===sections.length-1;sections.forEach((s,j)=>s.classList.toggle('active',i===j))}
-const observe=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)show(sections.indexOf(e.target))}),{threshold:.55});
-sections.forEach(s=>observe.observe(s));show(0);
-select.onchange=()=>go(Number(select.value));previous.onclick=()=>go(current-1);next.onclick=()=>go(current+1);
-document.addEventListener('keydown',e=>{if(e.target===select)return;const d={ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1}[e.key];if(d){e.preventDefault();go(current+d)}});
-document.querySelector('#full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else if(document.fullscreenEnabled)await document.documentElement.requestFullscreen();};
+function toggleMenu(open){
+  menu.hidden=!open;
+  menuButton.setAttribute('aria-expanded',open);
+  menuButton.textContent=open?'Закрыть ×':'Меню ☰';
+}
+function go(index){
+  toggleMenu(false);
+  frames[Math.max(0,Math.min(index,frames.length-1))].section.scrollIntoView();
+}
+slides.forEach(([label,title,body,photo,file,extra],chapter)=>{
+  const rows=nested[chapter]||[[title,body,photo,file,extra]];
+  first[chapter]=frames.length;
+  chapterButtons[chapter]=[rail,menu].map(nav=>{
+    const button=document.createElement('button');
+    button.setAttribute('aria-label',label);
+    button.title=label;
+    if(nav===menu)button.textContent=label;
+    button.onclick=()=>go(first[chapter]);
+    nav.append(button);
+    return button;
+  });
+  rows.forEach(([title,body,photo,file,extra=''],position)=>{
+    const section=document.createElement('section');
+    section.id='chapter-'+(chapter+1)+(position?'-'+(position+1):'');
+    section.className=chapter===0?'cover':chapter===slides.length-1?'end':'';
+    section.style.setProperty('--photo','url("'+photo+'.webp")');
+    const heading=chapter===0?'h1':'h2';
+    const intro=chapter===0?'<div class="tag">────　47° N　143° E　────</div>':'<div class="tag">'+label+'</div>';
+    if(chapter===0)extra='<a class="scroll tag" href="#chapter-2">↓　 SCROLL TO EXPLORE</a>';
+    section.innerHTML='<article>'+intro+'<'+heading+'>'+title+'</'+heading+'><p>'+body+'</p>'+extra+'</article><a class="credit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_'))+'">Фото · Wikimedia Commons ↗</a>';
+    if(rows.length>1){
+      const tabs=document.createElement('nav');
+      tabs.className='sub';
+      tabs.setAttribute('aria-label','Кадры главы «'+label+'»');
+      rows.forEach(([name],index)=>{
+        const button=document.createElement('button');
+        button.textContent=name;
+        button.setAttribute('aria-current',index===position);
+        button.onclick=()=>go(first[chapter]+index);
+        tabs.append(button);
+      });
+      section.querySelector('article').append(tabs);
+    }
+    frames.push({section,chapter,position});
+    main.append(section);
+  });
+});
+function show(index){
+  current=index;
+  const {chapter,position}=frames[index];
+  const count=nested[chapter]?.length||1;
+  document.querySelector('#counter').textContent=String(chapter).padStart(2,'0')+' / '+String(slides.length-1).padStart(2,'0')+(count>1?'　·　'+(position+1)+' / '+count:'');
+  const progress=document.querySelector('progress');
+  progress.max=frames.length;
+  progress.value=index+1;
+  previous.disabled=index===0;
+  next.disabled=index===frames.length-1;
+  chapterButtons.forEach((buttons,i)=>buttons.forEach(button=>button.setAttribute('aria-current',i===chapter)));
+  frames.forEach(({section},i)=>section.classList.toggle('active',i===index));
+}
+const observe=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting)show(frames.findIndex(({section})=>section===entry.target));
+  });
+},{threshold:.6});
+frames.forEach(({section})=>observe.observe(section));
+show(0);
+menuButton.onclick=()=>toggleMenu(menu.hidden);
+previous.onclick=()=>go(current-1);
+next.onclick=()=>go(current+1);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')toggleMenu(false);
+  const direction={ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1}[event.key];
+  if(direction&&menu.hidden){event.preventDefault();go(current+direction);}
+});
+document.querySelector('#full').onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(document.fullscreenEnabled)await document.documentElement.requestFullscreen();
+};
 </script></html>
